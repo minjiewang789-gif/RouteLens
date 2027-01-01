@@ -1,0 +1,16 @@
+{
+  "name": "routelens",
+  "version": "1.0.0",
+  "private": true,
+  "description": "RouteLens 循线 · 公交线路复核",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node build.cjs",
+    "test": "node run.cjs --check && node ui.cjs"
+  },
+  "devDependencies": {
+    "jsdom": "26.1.0"
+  }
+}

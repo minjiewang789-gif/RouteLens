@@ -1,0 +1,1215 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; base-uri 'none'; form-action 'none'">
+<title>RouteLens 循线 · 公交线路复核</title><style>* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--paper);
+  font:
+    14px/1.58 -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    'PingFang SC',
+    'Microsoft YaHei',
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+header {
+  background: white;
+  border-bottom: 1px solid var(--line);
+  padding: 15px 0;
+}
+#brand {
+  font-size: 20px;
+  letter-spacing: -0.7px;
+}
+#place {
+  border-left: 1px solid var(--line);
+  padding-left: 14px;
+}
+.icon {
+  width: 36px;
+  display: flex;
+  align-items: center;
+}
+.frame {
+  width: min(1180px, 94%);
+  margin: auto;
+}
+.row,
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+.row {
+  justify-content: space-between;
+}
+.actions {
+  gap: 7px;
+}
+.intro {
+  margin: 28px 0 20px;
+}
+.kicker,
+footer,
+.eyebrow {
+  color: var(--a);
+  font:
+    bold 11px/1.6 ui-monospace,
+    monospace;
+  letter-spacing: 1.5px;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+h1 {
+  font-size: clamp(25px, 3vw, 34px);
+  letter-spacing: -1px;
+}
+h2 {
+  font-size: 17px;
+  line-height: 1.45;
+}
+h3 {
+  font-size: 15px;
+}
+p {
+  margin: 10px 0;
+}
+small,
+footer,
+.muted,
+th {
+  color: var(--mute);
+  font-size: 12px;
+}
+button,
+input,
+select,
+textarea {
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid var(--line);
+  font: inherit;
+  border-radius: 8px;
+  padding: 8px 12px;
+  min-width: 0;
+  max-width: 100%;
+}
+button,
+select {
+  cursor: pointer;
+  font-weight: 550;
+}
+button {
+  font-size: 13px;
+}
+button:hover,
+select:hover,
+input:hover {
+  border-color: var(--a);
+}
+button[aria-pressed='true'] {
+  background: var(--soft);
+  border-color: var(--a);
+  color: var(--a);
+}
+button:focus-visible,
+input:focus,
+textarea:focus,
+select:focus {
+  outline: 2px solid var(--a);
+  outline-offset: 2px;
+}
+.prime {
+  background: var(--a);
+  border-color: transparent;
+  color: #fff;
+}
+.prime:hover {
+  filter: brightness(1.14);
+}
+input[type='range'] {
+  width: 100%;
+  padding: 0;
+  accent-color: var(--a);
+}
+section,
+aside,
+article {
+  min-width: 0;
+  border-radius: 15px;
+  background: #fff;
+  padding: 21px;
+  border: 1px solid var(--line);
+}
+section,
+article,
+.split,
+.stats {
+  margin-bottom: 16px;
+}
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.75fr) minmax(310px, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+.split > * {
+  min-width: 0;
+}
+.split > section,
+.split > article,
+section:last-child,
+article:last-child {
+  margin-bottom: 0;
+}
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+.metric {
+  padding: 17px 19px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+}
+.metric:first-child {
+  background: var(--ink);
+  color: #fff;
+}
+.metric:first-child small {
+  color: #d5dfe7;
+}
+.metric strong {
+  display: block;
+  font-size: clamp(22px, 3.2vw, 32px);
+  letter-spacing: -0.8px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.pill,
+.status {
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 30px;
+  padding: 5px 11px;
+  color: var(--a);
+  background: var(--soft);
+  display: inline-block;
+}
+.warn,
+#error,
+#issue {
+  color: #ac421f;
+}
+.warn.status {
+  background: #ffeddf;
+}
+#error:not(:empty) {
+  background: #ffefe3;
+  border-radius: 10px;
+  padding: 12px;
+  margin-bottom: 12px;
+}
+.note,
+#answer:not(:empty) {
+  background: var(--soft);
+  border-radius: 10px;
+  padding: 13px 16px;
+  margin-top: 14px;
+  white-space: pre-line;
+}
+.scroll {
+  overflow: auto;
+  margin-top: 14px;
+}
+table {
+  font-size: 13px;
+  border-collapse: collapse;
+  width: 100%;
+  white-space: nowrap;
+  text-align: left;
+}
+td,
+th {
+  padding: 11px 10px;
+  border-bottom: 1px solid var(--line);
+}
+th {
+  background: var(--paper);
+  font-weight: 500;
+}
+tr.selected {
+  background: var(--soft);
+}
+td button {
+  padding: 5px 9px;
+}
+tr:last-child td {
+  border: 0;
+}
+.assistant form {
+  display: flex;
+  gap: 8px;
+}
+.assistant input {
+  flex: 1;
+}
+#suggest {
+  margin: 14px 0 10px;
+}
+#suggest button {
+  background: var(--paper);
+  font-size: 12px;
+}
+#report {
+  white-space: pre-line;
+  line-height: 1.85;
+}
+footer {
+  padding: 12px 0 32px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+dialog {
+  width: min(640px, 94%);
+  border: none;
+  padding: 22px;
+  border-radius: 18px;
+  color: inherit;
+  max-height: 87vh;
+}
+dialog::backdrop {
+  background: #10233b77;
+}
+textarea {
+  width: 100%;
+  resize: vertical;
+  min-height: 140px;
+}
+#json {
+  height: 38vh;
+  margin-top: 12px;
+  font: 13px/1.5 monospace;
+}
+hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 16px 0;
+}
+details {
+  margin: 12px 0;
+}
+summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+svg {
+  max-width: 100%;
+}
+label {
+  display: block;
+}
+#mc,
+#report,
+#answer,
+.note,
+p {
+  overflow-wrap: anywhere;
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+@media (max-width: 840px) {
+  .split {
+    grid-template-columns: 1fr;
+  }
+  .metric {
+    padding: 12px;
+  }
+  .stats {
+    gap: 6px;
+  }
+  .intro {
+    margin-top: 18px;
+  }
+  section,
+  article,
+  aside {
+    padding: 16px;
+  }
+  header .actions button {
+    padding: 7px 10px;
+  }
+}
+@media (max-width: 520px) {
+  .frame {
+    width: 94%;
+  }
+  #place {
+    display: none;
+  }
+  .metric small {
+    font-size: 11px;
+  }
+  .metric {
+    padding: 9px;
+  }
+  .metric strong {
+    font-size: 20px;
+  }
+  .stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .actions {
+    gap: 5px;
+  }
+  button {
+    padding: 8px;
+  }
+  #mark {
+    width: 28px;
+  }
+  .row {
+    gap: 8px;
+  }
+}
+@media print {
+  body {
+    background: white;
+    font-size: 11px;
+  }
+  header .actions,
+  button,
+  .actions,
+  .assistant,
+  dialog,
+  footer,
+  .noprint {
+    display: none !important;
+  }
+  .frame {
+    width: 100%;
+  }
+  .split {
+    display: block;
+  }
+  .scroll {
+    overflow: visible;
+  }
+  table {
+    white-space: normal;
+    font-size: 10px;
+  }
+  th,
+  td {
+    padding: 4px;
+  }
+  section,
+  article,
+  aside,
+  .stats {
+    break-inside: avoid;
+    margin-bottom: 10px;
+    padding: 10px;
+  }
+  * {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+}
+#dirty {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  padding: 10px 15px;
+  border-radius: 10px;
+  background: #fff2c9;
+  color: #654821;
+  margin: 10px 0;
+}
+#dirty button {
+  margin-left: 5px;
+}
+input:disabled,
+select:disabled {
+  opacity: 0.66;
+}
+input,
+select,
+button,
+textarea {
+  font-family: inherit;
+}
+.note {
+  line-height: 1.8;
+}
+:root {
+  --ink: #142949;
+  --paper: #f1f5fb;
+  --a: #275bd4;
+  --soft: #eaf1ff;
+  --line: #dce3ef;
+  --mute: #5a6d84;
+}
+.records {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.records input {
+  width: 100%;
+  margin-top: 5px;
+}
+.records label {
+  font-size: 12px;
+  color: var(--mute);
+}
+.pick {
+  padding: 5px 9px;
+}
+.map {
+  min-width: 460px;
+}
+.rail {
+  overflow-x: auto;
+  margin-top: 20px;
+}
+.key {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.key b {
+  color: var(--a);
+}
+.track {
+  border-left: 3px solid var(--a);
+  padding-left: 12px;
+  margin: 14px 0;
+}
+.track span {
+  float: right;
+  color: var(--mute);
+}
+.track p {
+  font-size: 13px;
+}
+.track small {
+  color: var(--a);
+}
+#lineform {
+  margin-top: 12px;
+}
+</style></head>
+<body><header><div class="row frame"><div class="row"><span class="icon" id="mark"></span><b id="brand"></b><small id="place"></small></div>
+<div class="actions"><button data-do="data">数据工作区</button><button data-do="help">使用说明</button><button data-do="print" class="prime">打印报告 ↗</button></div></div></header>
+<main class="frame">
+<div class="row intro"><div><div class="kicker" id="kicker"></div><h1 id="name"></h1></div><div class="actions"><span class="pill" id="type"></span><button data-do="reset">恢复示例</button></div></div>
+<div id="error" role="alert"></div>
+<div id="dirty" hidden>编辑还未应用，当前图表和问答仍采用上次结果。<button data-do="discard">撤销未应用编辑</button></div><div id="workspace"></div>
+<section class="assistant"><div class="row"><h2>证据问答</h2><small>本地检索 · 依当前数据生成 · 无联网请求</small></div><div id="suggest" class="actions"></div>
+<form id="chat"><input id="question" autocomplete="off" maxlength="220" required aria-label="输入问题" placeholder="输入问题或选择上方示例"><button class="prime">提问</button></form>
+<div id="answer" role="status"></div></section>
+<section class="summary"><h2>复核简报</h2><p id="report"></p>
+<div class="actions"><button data-do="csv">导出明细 CSV</button><button data-do="evidence">导出证据 JSON</button><button data-do="snapshot">保存工作区</button></div></section>
+<footer class="row"><span id="foot"></span><span>CIVIC LAB　 /　2027　 ·　01</span></footer></main>
+<dialog id="modal"><div class="row"><h2 id="mt"></h2><button id="close" aria-label="关闭弹窗">关闭 ×</button></div><div id="mc"></div></dialog>
+<script>'use strict';
+const $ = (id) => document.getElementById(id);
+const E = (x) =>
+  String(x).replace(
+    /[&<>"']/g,
+    (k) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[k],
+  );
+const fmt = (x) => x.toLocaleString('en-US', { maximumFractionDigits: 1 });
+function check(ok, msg) {
+  if (!ok) throw Error(msg);
+}
+function num(n, a, b, tag, integer = false) {
+  check(
+    Number.isFinite(n) && n >= a && n <= b && (!integer || Number.isInteger(n)),
+    tag + ' 应在 ' + a + ' 到 ' + b + ' 之间' + (integer ? '，且为整数' : ''),
+  );
+}
+function label(s, n, tag) {
+  check(typeof s === 'string' && s.trim() && s.length <= n, tag + ' 需要 1 到 ' + n + ' 个字符');
+}
+function unique(a, k = 'id') {
+  let seen = new Set();
+  for (let o of a) {
+    check(
+      o && typeof o[k] === 'string' && /^[A-Z][A-Z0-9_-]{0,12}$/.test(o[k]) && !seen.has(o[k]),
+      '编号须为大写字母开头，1–13 位大写字母、数字、横杠或下划线，且不重复',
+    );
+    seen.add(o[k]);
+  }
+}
+const sum = (a) => a.reduce((x, y) => x + y, 0);
+function rng(seed) {
+  return () => (seed = (Math.imul(1664525, seed) + 1013904223) >>> 0) / 4294967296;
+}
+// Character n-gram retrieval for short prompts. Reject low overlaps.
+function features(txt) {
+  let out = {};
+  for (let word of txt
+    .toLowerCase()
+    .normalize('NFKC')
+    .match(/[\p{L}\p{N}]+/gu) || []) {
+    if (word.length > 1) out[word] = 2;
+    for (let n of [2, 3]) for (let i = 0; i + n <= word.length; i++) out[word.slice(i, i + n)] = 1;
+  }
+  return Object.entries(out);
+}
+function match(q, groups) {
+  const u = features(q),
+    dot = (a, b) => sum(a.map(([k, v]) => v * (b.get(k) || 0))),
+    norm = (a) => Math.sqrt(dot(a, new Map(a))) || 1;
+  let scores = groups.map((g) =>
+    Math.max(
+      ...g.split('|').map((t) => {
+        let v = features(t);
+        return dot(u, new Map(v)) / norm(u) / norm(v);
+      }),
+    ),
+  );
+  return Math.max(...scores) < 0.16 ? -1 : scores.indexOf(Math.max(...scores));
+}
+function button(txt, act, active = false) {
+  return '<button data-do="' + E(act) + '" aria-pressed="' + active + '">' + E(txt) + '</button>';
+}
+function options(a, key) {
+  return a
+    .map(
+      ([id, t]) =>
+        '<option value="' + E(id) + '" ' + (key === id ? 'selected' : '') + '>' + E(t) + '</option>',
+    )
+    .join('');
+}
+function metric(title, v, note) {
+  return (
+    '<div class="metric"><small>' +
+    E(title) +
+    '</small><strong>' +
+    E(v) +
+    '</strong><small>' +
+    E(note) +
+    '</small></div>'
+  );
+}
+function table(head, rows) {
+  return (
+    '<div class="scroll"><table><thead><tr>' +
+    head.map((h) => '<th>' + E(h) + '</th>').join('') +
+    '</tr></thead><tbody>' +
+    rows.map((r) => '<tr>' + r.map((c) => '<td>' + c + '</td>').join('') + '</tr>').join('') +
+    '</tbody></table></div>'
+  );
+}
+function svg(w, h, tag, body) {
+  return (
+    '<svg role="img" aria-label="' +
+    E(tag) +
+    '" viewBox="0 0 ' +
+    w +
+    ' ' +
+    h +
+    '" style="width:100%;display:block;font-family:inherit;font-variant-numeric:tabular-nums">' +
+    body +
+    '</svg>'
+  );
+}
+function csv(rows) {
+  return (
+    '\uFEFF' +
+    rows
+      .map((r) =>
+        r
+          .map(
+            (v) =>
+              '"' +
+              (typeof v === 'string' && /^[\s]*[=+\-@]/.test(v) ? "'" : '') +
+              String(v).replaceAll('"', '""') +
+              '"',
+          )
+          .join(','),
+      )
+      .join('\r\n')
+  );
+}
+function download(file, data, type = 'application/json') {
+  let link = document.createElement('a');
+  link.href = URL.createObjectURL(
+    new Blob([typeof data === 'string' ? data : JSON.stringify(data, null, 2)], { type }),
+  );
+  link.download = file;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 30000);
+}
+
+;
+const demo = {
+  strategy: 2,
+  selected: 'R3',
+  routes: [
+    { id: 'R1', area: '湖滨', scheduled: 10, actual: 11, traffic: 2, reports: 21, days: 7 },
+    { id: 'R2', area: '东市', scheduled: 12, actual: 17, traffic: 8, reports: 3, days: 7 },
+    { id: 'R3', area: '新城', scheduled: 10, actual: 18, traffic: 11, reports: 16, days: 7 },
+    { id: 'R4', area: '校园', scheduled: 9, actual: 13, traffic: 4, reports: 9, days: 5 },
+    { id: 'R5', area: '北站', scheduled: 15, actual: 27, traffic: 6, reports: 8, days: 2 },
+    { id: 'R6', area: '西园', scheduled: 8, actual: 8, traffic: 1, reports: 1, days: 7 },
+  ],
+};
+const methods = ['反馈频次', '班距偏差', '联合模型'];
+function validate(s) {
+  check(s && Array.isArray(s.routes) && s.routes.length && s.routes.length <= 60, '需要 1–60 条线路');
+  unique(s.routes);
+  num(s.strategy, 0, 2, '策略', true);
+  check(
+    s.routes.some((r) => r.id === s.selected),
+    '请设置已有的 selected 编号',
+  );
+  for (let r of s.routes) {
+    label(r.area, 24, '站区');
+    num(r.scheduled, 1, 180, '计划班距');
+    num(r.actual, 1, 360, '实测班距');
+    num(r.traffic, 0, 180, '路况延误');
+    num(r.reports, 0, 500, '去重反馈', true);
+    num(r.days, 1, 31, '观测天数', true);
+  }
+}
+function signals(r) {
+  return [
+    Math.min(2, Math.max(0, r.actual / r.scheduled - 1) * 2),
+    Math.min(2, r.traffic / 8),
+    Math.min(2, r.reports / r.days / 2),
+  ];
+}
+// Latent disruption and three noisy sensors. Labels come from the latent state only.
+function synthetic(seed, n) {
+  const U = rng(seed),
+    noise = () => U() + U() + U() - 1.5;
+  return Array.from({ length: n }, (_, i) => {
+    let load = U(),
+      scheduled = 6 + Math.floor(15 * U()),
+      days = 4 + Math.floor(10 * U());
+    return {
+      label: load >= 0.64,
+      record: {
+        id: 'S' + i,
+        area: '模拟',
+        scheduled,
+        days,
+        actual: Math.round(scheduled * (1 + Math.max(0, load * 0.8 + 0.48 * noise())) * 10) / 10,
+        traffic: Math.max(0, Math.round(12 * load + 10 * noise())),
+        reports: Math.max(0, Math.round(days * (load * 2.3 + 2 * noise() + (U() < 0.08 ? 2 : 0)))),
+      },
+    };
+  });
+}
+const logistic = (x) => 1 / (1 + Math.exp(-x));
+function model(seed = 671) {
+  let pairs = synthetic(seed, 1200).map(({ label, record }) => [[1, ...signals(record)], +label]),
+    w = [0, 0, 0, 0];
+  for (let j = 0; j < 320; j++) {
+    let g = w.map(() => 0);
+    for (let [x, y] of pairs) {
+      let e = y - logistic(x.reduce((v, z, i) => v + z * w[i], 0));
+      for (let i = 0; i < 4; i++) g[i] += x[i] * e;
+    }
+    w = w.map((z, i) => z + 1.7 * (g[i] / pairs.length - (i ? 0.002 : 0) * z));
+  }
+  return w;
+}
+const weights = model();
+function evaluate(r, i) {
+  const x = signals(r),
+    v =
+      i === 0
+        ? x[2] / 2
+        : i === 1
+          ? x[0] / 2
+          : logistic(weights[0] + sum(x.map((a, j) => a * weights[j + 1])));
+  const score = Math.round(v * 100);
+  return { score, status: r.days < 4 ? '数据不足' : score >= 50 ? '建议复核' : '继续观察' };
+}
+function grades(seed = 561, n = 600) {
+  let cases = synthetic(seed, n);
+  return methods.map((m, i) => {
+    let tp = 0,
+      fp = 0,
+      fn = 0,
+      tn = 0;
+    for (let p of cases) {
+      const pred = evaluate(p.record, i).score >= 50;
+      if (pred) p.label ? tp++ : fp++;
+      else p.label ? fn++ : tn++;
+    }
+    return { m, tp, fp, fn, tn, f1: (2 * tp) / (2 * tp + fp + fn) };
+  });
+}
+
+;
+const meta = {
+  slug: 'RouteLens',
+  brand: '循线 RouteLens',
+  place: 'PRISTINA　/　交通规划',
+  name: '哪些线路需要复核？',
+  kicker: '06　 /　 TRANSIT REVIEW',
+  foot: '仅供规划人员核对证据，不产生调线指令。',
+  mark: svg(
+    38,
+    38,
+    '循线',
+    '<rect width="38" height="38" rx="11" fill="#275bd4"/><path d="M8 28V16Q8 10 14 10H28M14 28H23Q29 28 29 22V15" fill="none" stroke="white" stroke-width="3"/><circle cx="18" cy="19" r="4" fill="#b2ffbb"/>',
+  ),
+  queries: ['哪些线路需要复核？', 'R3 的班距如何？', 'R1 反馈频次', 'R5 观测天数'],
+  guide:
+    '<p>选择线路查看三类证据。在编辑框中改动数字后点「应用观测」，不同策略使用相同记录。每条线路代表一个站区、同一观测时段的统计值。样例地名及编号为虚构。</p><p>联合模型在合成样本上训练。分数达 50 才提示复核，少于 4 天一律标为资料不足。分数不是客流量或事件概率。</p><p>问答识别线路编号与主题。用 SQ、SR、EN 加空格指定回答语言，例如 SQ R3 vonesa、SR R2 kašnjenje、EN R1 feedback。未写编号则使用当前线路。</p>',
+  format:
+    'routes 数组每行含 id、站区 area、计划与实际平均班距 scheduled / actual（分钟）、路况平均延误 traffic（分钟）、观测期内去重反馈 reports 和观测天数 days。selected 为当前编号，strategy 为 0 到 2。',
+};
+const fields = [
+  ['scheduled', '计划班距 / 分'],
+  ['actual', '实际班距 / 分'],
+  ['traffic', '路况延误 / 分'],
+  ['reports', '去重反馈 / 条'],
+  ['days', '观测天数 / 天'],
+];
+function plot(a) {
+  const max = Math.max(10, ...a.flatMap((r) => [r.actual, r.scheduled])),
+    scale = (x) => (x * 346) / max;
+  return svg(
+    640,
+    54 + 48 * a.length,
+    '班距对照图',
+    a
+      .map((r, j) => {
+        const y = 48 + j * 48,
+          w = scale(r.actual),
+          k = scale(r.scheduled);
+        return (
+          '<g transform="translate(0 ' +
+          y +
+          ')"><text font-size="14" font-weight="650" fill="#1b3051" y="4" x="5">' +
+          E(r.id) +
+          '</text><rect x="133" y="-8" width="346" height="16" rx="5" fill="#edf1fa"/><rect x="133" y="-8" width="' +
+          w +
+          '" height="16" rx="5" fill="' +
+          (r.days < 4 ? '#a4afc5' : r.actual > r.scheduled ? '#356cee' : '#168e78') +
+          '"/><path d="M' +
+          (133 + k) +
+          ' -13v26" stroke="#182847" stroke-width="3"/><text x="504" y="4" font-size="13" fill="#415778">' +
+          fmt(r.actual) +
+          ' / ' +
+          fmt(r.scheduled) +
+          ' 分</text></g>'
+        );
+      })
+      .join('') +
+      '<g font-size="12" fill="#5e7087"><text x="5" y="15">线路</text><text x="133" y="15">柱长为实测班距　|　竖线为计划班距</text><text x="504" y="15">实测 / 计划</text></g>',
+  );
+}
+function display(s) {
+  let a = s.routes
+    .map((r) => ({ ...r, ...evaluate(r, s.strategy) }))
+    .sort((x, y) => (x.days < 4) - (y.days < 4) || y.score - x.score);
+  let r = a.find((x) => x.id === s.selected),
+    high = a.filter((x) => x.status === '建议复核'),
+    low = a.filter((x) => x.days < 4);
+  let report =
+    r.id +
+    ' · ' +
+    r.area +
+    '　' +
+    r.status +
+    '\n[' +
+    r.id +
+    '-S] 平均班距实测 ' +
+    r.actual +
+    ' 分，计划 ' +
+    r.scheduled +
+    ' 分，相差 ' +
+    fmt(r.actual - r.scheduled) +
+    ' 分。[' +
+    r.id +
+    '-T] 同期路况延误 ' +
+    r.traffic +
+    ' 分。[' +
+    r.id +
+    '-F] ' +
+    r.days +
+    ' 天共 ' +
+    r.reports +
+    ' 条去重反馈。\n' +
+    methods[s.strategy] +
+    '评分 ' +
+    r.score +
+    '。' +
+    (r.days < 4 ? '观测不足四天，暂不判断。' : '复核线为 50 分。') +
+    '这些数据不能单独证明客流变化或延误原因。';
+  let rows = [
+    ['线路', '站区', '计划班距', '实测班距', '路况延误', '反馈', '天数', '方法', '分数', '状态'],
+    ...a.map((v) => [
+      v.id,
+      v.area,
+      ...fields.map(([k]) => v[k]),
+      methods[s.strategy],
+      v.score,
+      v.status,
+    ]),
+  ];
+  let html =
+    '<div class="stats">' +
+    metric('建议复核', high.length + ' / ' + a.length, high.map((x) => x.id).join(' · ') || '暂无线索') +
+    metric('数据不足', low.length + ' 条', '观测期少于 4 天') +
+    metric('当前线路 · ' + r.id, r.score + ' 分', r.status) +
+    '</div><div class="split"><div><section><div class="row"><h2>班距偏差</h2><div class="actions">' +
+    methods.map((n, i) => button(n, 's' + i, i === s.strategy)).join('') +
+    '</div></div><div class="rail"><div class="map">' +
+    plot(a.slice(0, 8)) +
+    '</div></div><small>按分数排序，资料不足置后。图示前 8 条，灰色表示观测不足。</small></section><section><h2>线路清单</h2>' +
+    table(
+      ['线路', '站区', '反馈 / 天', '分数', '状态'],
+      a.map((v) => [
+        button(v.id, 'r' + v.id, v.id === s.selected),
+        E(v.area),
+        fmt(v.reports / v.days),
+        v.score,
+        '<span class="status ' + (v.status === '建议复核' ? 'warn' : '') + '">' + v.status + '</span>',
+      ]),
+    ) +
+    '</section></div><aside><div class="row"><h2>证据链 · ' +
+    r.id +
+    '</h2><select aria-label="线路" data-key="sel">' +
+    options(
+      s.routes.map((x) => [x.id, x.id]),
+      r.id,
+    ) +
+    '</select></div><h3>' +
+    E(r.area) +
+    '</h3>' +
+    ['班表与实测', '道路观测', '居民反馈']
+      .map(
+        (t, i) =>
+          '<div class="track"><small>' +
+          r.id +
+          '-' +
+          ['S', 'T', 'F'][i] +
+          '　' +
+          t +
+          '</small><p>' +
+          [
+            r.scheduled + ' → ' + r.actual + ' 分钟 / 班',
+            r.traffic + ' 分钟平均延误',
+            r.days + ' 天收到 ' + r.reports + ' 条反馈',
+          ][i] +
+          '</p></div>',
+      )
+      .join('') +
+    '<hr><h3>编辑观测值</h3><div class="records" id="lineform">' +
+    fields
+      .map(
+        ([k, t]) =>
+          '<label>' +
+          t +
+          '<input id="f' +
+          k +
+          '" type="number" step="any" value="' +
+          r[k] +
+          '"></label>',
+      )
+      .join('') +
+    '</div><p><button data-do="adjust" class="prime">应用观测</button></p><small>仅更新本页。切换线路或策略会丢弃尚未应用的值。</small><div class="note">' +
+    (r.days < 4
+      ? '缺少 ' + (4 - r.days) + ' 天观测。'
+      : '若不计反馈，联合模型会从 ' +
+        evaluate(r, 2).score +
+        ' 分变为 ' +
+        evaluate({ ...r, reports: 0 }, 2).score +
+        ' 分。此对比仅用于检查敏感性。') +
+    '</div></aside></div>';
+  return {
+    html,
+    rows,
+    report,
+    facts: a.map(
+      (x) =>
+        x.id +
+        ' • ' +
+        methods[s.strategy] +
+        ' ' +
+        x.score +
+        ' ' +
+        x.status +
+        ' | ' +
+        x.id +
+        '-S ' +
+        x.actual +
+        ' vs ' +
+        x.scheduled +
+        ' min | ' +
+        x.id +
+        '-T ' +
+        x.traffic +
+        ' min | ' +
+        x.id +
+        '-F ' +
+        x.reports +
+        ' / ' +
+        x.days +
+        ' days',
+    ),
+  };
+}
+function edit(k, v) {
+  adopt({ ...state, selected: v }, own);
+}
+function operation(act) {
+  if (act === 'adjust') {
+    let routes = state.routes.map((r) =>
+      r.id === state.selected
+        ? { ...r, ...Object.fromEntries(fields.map(([k]) => [k, $('f' + k).valueAsNumber])) }
+        : r,
+    );
+    adopt({ ...state, routes });
+  } else if (act.startsWith('s')) adopt({ ...state, strategy: +act.slice(1) }, own);
+  else if (act.startsWith('r')) edit('sel', act.slice(1));
+}
+function answer(q, s) {
+  const m = q.toUpperCase().match(/\b[A-Z][A-Z0-9_-]*\d[A-Z0-9_-]*\b/g) || [];
+  let key =
+    s.routes.find((r) =>
+      q
+        .toUpperCase()
+        .split(/[^A-Z0-9_-]+/)
+        .includes(r.id),
+    )?.id ||
+    m[0] ||
+    s.selected;
+  let r = s.routes.find((x) => x.id === key);
+  if (!r || m.length > 1) return '请指定清单内的一条线路。';
+  let lang = /^SQ\s|vonesa|ankesa|linjat|intervali/i.test(q)
+    ? 1
+    : /^SR\s|kašnjenje|pritužbe|linije|razmak|кашњење/i.test(q)
+      ? 2
+      : /^EN\s|delay|feedback|headway|traffic|review|complaint|days/i.test(q)
+        ? 3
+        : 0;
+  let i = match(q.replace(key, ''), [
+    '班距如何|时刻表|间隔|headway|intervali|razmak',
+    '路况|延误|堵车|delay|traffic|vonesa|kašnjenje|кашњење',
+    '反馈频次|投诉|居民意见|feedback|complaints|ankesa|pritužbe',
+    '观测天数|数据不足|days|ditë|dana',
+    '哪些线路需要复核|筛查|review routes|linjat|linije',
+  ]);
+  if (i < 0) return '支持班距、路况、反馈、观测天数和待复核线路。请换个说法。';
+  const t = [
+    ['实测 / 计划班距', '路况延误', '反馈条数 / 天数', '观测天数', '待复核线路'],
+    ['Intervali real / i planifikuar', 'Vonesa', 'Ankesa / ditë', 'Ditë', 'Linjat për shqyrtim'],
+    ['Stvarni / planirani razmak', 'Kašnjenje', 'Pritužbe / dani', 'Dana', 'Linije za pregled'],
+    [
+      'Observed / planned headway',
+      'Traffic delay',
+      'Reports / days',
+      'Days observed',
+      'Routes for review',
+    ],
+  ][lang][i];
+  return i === 4
+    ? t +
+        ' · ' +
+        (s.routes
+          .filter((v) => evaluate(v, s.strategy).status === '建议复核')
+          .map((v) => v.id + ' [S/T/F]')
+          .join(', ') || '—')
+    : '[' +
+        key +
+        '-' +
+        ['S', 'T', 'F', 'F'][i] +
+        '] ' +
+        t +
+        ' · ' +
+        [
+          r.actual + ' / ' + r.scheduled + ' min',
+          r.traffic + ' min',
+          r.reports + ' / ' + r.days,
+          r.days,
+        ][i];
+}
+
+;
+let pending = '';
+function changeDraft(e) {
+  let el = e.target;
+  if (!el.closest('#workspace') || el.dataset.key || !el.matches('input,select')) return;
+  let section =
+    meta.slug === 'RouteLens'
+      ? 'adjust'
+      : meta.slug === 'ArborLink'
+        ? 'approve'
+        : el.id.startsWith('w')
+          ? 'quotes'
+          : 'profile';
+  pending = section;
+  $('answer').textContent = '';
+  $('dirty').hidden = false;
+  for (let b of document.querySelectorAll('[data-do]'))
+    b.disabled = ![pending, 'discard', 'help'].includes(b.dataset.do);
+  for (let v of $('workspace').querySelectorAll('input,select'))
+    v.disabled =
+      !!v.dataset.key || (meta.slug === 'WattPlan' && v.id.startsWith('w') !== (section === 'quotes'));
+}
+document.addEventListener('input', changeDraft);
+let state = structuredClone(demo),
+  own = false,
+  current;
+function render() {
+  const model = display(state);
+  pending = '';
+  $('dirty').hidden = true;
+  for (let b of document.querySelectorAll('[data-do]')) b.disabled = false;
+  current = model;
+  $('workspace').innerHTML = model.html;
+  $('report').textContent = model.report;
+  $('type').textContent = own ? '已编辑 · 待核实' : '合成示例 · 非市政数据';
+  $('answer').textContent = '';
+  $('error').textContent = '';
+}
+function adopt(next, custom = true) {
+  validate(next);
+  const old = state,
+    flag = own;
+  try {
+    state = next;
+    own = custom;
+    render();
+  } catch (err) {
+    state = old;
+    own = flag;
+    render();
+    throw err;
+  }
+}
+function modal(title, body) {
+  $('mt').textContent = title;
+  $('mc').innerHTML = body;
+  if (!$('modal').open) $('modal').showModal();
+}
+function openData() {
+  modal(
+    '数据工作区',
+    '<p>' +
+      meta.format +
+      '</p><p>仅使用已授权、去标识的数据。导入会替换当前工作区，可先保存。JSON 文件不超过 1 MB。</p><div class="actions"><input id="upload" aria-label="载入 JSON 文件" type="file" accept=".json"><button data-do="sample">下载样例</button></div><textarea id="json" spellcheck="false" aria-label="数据编辑器"></textarea><p id="issue" role="alert"></p><button class="prime" id="apply">校验并载入</button>',
+  );
+  $('json').value = JSON.stringify(state, null, 2);
+  $('upload').onchange = async (e) => {
+    try {
+      let f = e.target.files[0];
+      if (!f) return;
+      check(f.size <= 1000000, '文件超过 1 MB');
+      $('json').value = await f.text();
+      $('issue').textContent = '待校验';
+    } catch (err) {
+      $('issue').textContent = err.message;
+    }
+  };
+  $('apply').onclick = () => {
+    try {
+      check($('json').value.length <= 1000000, '数据太长');
+      adopt(JSON.parse($('json').value));
+      $('modal').close();
+    } catch (err) {
+      $('issue').textContent = '未载入。' + err.message;
+    }
+  };
+}
+function ask() {
+  let q = $('question').value.trim();
+  $('answer').textContent = answer(q, state, current);
+  if (meta.slug === 'RouteLens' && !pending) {
+    let id = $('answer').textContent.match(/^\[([A-Z0-9_-]+)-[STF]\]/)?.[1];
+    if (id && state.routes.some((r) => r.id === id)) {
+      let btn = document.createElement('button');
+      btn.textContent = '查看 ' + id + ' 的观测记录 ↗';
+      btn.onclick = () => {
+        edit('sel', id);
+        $('lineform')?.scrollIntoView?.({ block: 'center' });
+      };
+      $('answer').append(' ', btn);
+    }
+  }
+}
+function execute(action) {
+  const name = meta.slug;
+  if (action === 'discard') return render();
+  if (action === 'help')
+    return modal(
+      '如何使用',
+      meta.guide +
+        '<hr><p>' +
+        meta.format +
+        '</p><p>工作只留在当前页面，刷新会重置。用「保存工作区」导出全部输入，在「数据工作区」打开恢复。打印可另存 PDF。导出的证据包供可选 GENIE.AI 命令行使用，网页本身只使用本地检索和模板。报告需经专业人员核实。</p>',
+    );
+  if (action === 'data') return openData();
+  if (action === 'print') return window.print();
+  if (action === 'reset')
+    return modal(
+      '恢复示例？',
+      '<p>将清除当前页面上的编辑。此操作不会影响已导出的文件。</p><button data-do="confirm" class="prime">确认重置</button>',
+    );
+  if (action === 'confirm') {
+    $('modal').close();
+    return adopt(structuredClone(demo), false);
+  }
+  if (action === 'sample') return download(name + '-sample.json', demo);
+  if (action === 'snapshot') return download(name + '-workspace.json', state);
+  if (action === 'csv') return download(name + '.csv', csv(current.rows), 'text/csv;charset=utf-8');
+  if (action === 'evidence')
+    return download(name + '-evidence.json', {
+      app: name,
+      source: $('type').textContent,
+      facts: current.facts,
+    });
+  if (action.startsWith('ask:')) {
+    $('question').value = meta.queries[+action.split(':')[1]];
+    return ask();
+  }
+  operation(action);
+}
+function guard(f) {
+  try {
+    f();
+  } catch (e) {
+    $('error').textContent = e.message;
+    $('error').scrollIntoView?.({ block: 'center' });
+  }
+}
+document.addEventListener('click', (e) => {
+  let b = e.target.closest('[data-do]');
+  if (b) guard(() => execute(b.dataset.do));
+});
+document.addEventListener('change', (e) => {
+  if (e.target.dataset.key) guard(() => edit(e.target.dataset.key, e.target.value));
+});
+$('close').onclick = () => $('modal').close();
+$('chat').onsubmit = (e) => {
+  e.preventDefault();
+  guard(ask);
+};
+$('mark').innerHTML = meta.mark;
+for (let id of ['brand', 'place', 'name', 'foot', 'kicker']) $(id).textContent = meta[id];
+$('suggest').innerHTML = meta.queries.map((t, i) => button(t, 'ask:' + i)).join('');
+adopt(state, false);
+</script></body></html>

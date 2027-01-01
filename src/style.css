@@ -1,0 +1,57 @@
+:root {
+  --ink: #142949;
+  --paper: #f1f5fb;
+  --a: #275bd4;
+  --soft: #eaf1ff;
+  --line: #dce3ef;
+  --mute: #5a6d84;
+}
+.records {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.records input {
+  width: 100%;
+  margin-top: 5px;
+}
+.records label {
+  font-size: 12px;
+  color: var(--mute);
+}
+.pick {
+  padding: 5px 9px;
+}
+.map {
+  min-width: 460px;
+}
+.rail {
+  overflow-x: auto;
+  margin-top: 20px;
+}
+.key {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.key b {
+  color: var(--a);
+}
+.track {
+  border-left: 3px solid var(--a);
+  padding-left: 12px;
+  margin: 14px 0;
+}
+.track span {
+  float: right;
+  color: var(--mute);
+}
+.track p {
+  font-size: 13px;
+}
+.track small {
+  color: var(--a);
+}
+#lineform {
+  margin-top: 12px;
+}

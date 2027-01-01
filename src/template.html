@@ -1,0 +1,17 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; base-uri 'none'; form-action 'none'">
+<title>__TITLE__</title><style>__STYLE__</style></head>
+<body><header><div class="row frame"><div class="row"><span class="icon" id="mark"></span><b id="brand"></b><small id="place"></small></div>
+<div class="actions"><button data-do="data">数据工作区</button><button data-do="help">使用说明</button><button data-do="print" class="prime">打印报告 ↗</button></div></div></header>
+<main class="frame">
+<div class="row intro"><div><div class="kicker" id="kicker"></div><h1 id="name"></h1></div><div class="actions"><span class="pill" id="type"></span><button data-do="reset">恢复示例</button></div></div>
+<div id="error" role="alert"></div>
+<div id="dirty" hidden>编辑还未应用，当前图表和问答仍采用上次结果。<button data-do="discard">撤销未应用编辑</button></div><div id="workspace"></div>
+<section class="assistant"><div class="row"><h2>证据问答</h2><small>本地检索 · 依当前数据生成 · 无联网请求</small></div><div id="suggest" class="actions"></div>
+<form id="chat"><input id="question" autocomplete="off" maxlength="220" required aria-label="输入问题" placeholder="输入问题或选择上方示例"><button class="prime">提问</button></form>
+<div id="answer" role="status"></div></section>
+<section class="summary"><h2>复核简报</h2><p id="report"></p>
+<div class="actions"><button data-do="csv">导出明细 CSV</button><button data-do="evidence">导出证据 JSON</button><button data-do="snapshot">保存工作区</button></div></section>
+<footer class="row"><span id="foot"></span><span>CIVIC LAB　 /　2027　 ·　01</span></footer></main>
+<dialog id="modal"><div class="row"><h2 id="mt"></h2><button id="close" aria-label="关闭弹窗">关闭 ×</button></div><div id="mc"></div></dialog>
+<script>__JS__</script></body></html>

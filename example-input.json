@@ -1,0 +1,60 @@
+{
+  "strategy": 2,
+  "selected": "R3",
+  "routes": [
+    {
+      "id": "R1",
+      "area": "湖滨",
+      "scheduled": 10,
+      "actual": 11,
+      "traffic": 2,
+      "reports": 21,
+      "days": 7
+    },
+    {
+      "id": "R2",
+      "area": "东市",
+      "scheduled": 12,
+      "actual": 17,
+      "traffic": 8,
+      "reports": 3,
+      "days": 7
+    },
+    {
+      "id": "R3",
+      "area": "新城",
+      "scheduled": 10,
+      "actual": 18,
+      "traffic": 11,
+      "reports": 16,
+      "days": 7
+    },
+    {
+      "id": "R4",
+      "area": "校园",
+      "scheduled": 9,
+      "actual": 13,
+      "traffic": 4,
+      "reports": 9,
+      "days": 5
+    },
+    {
+      "id": "R5",
+      "area": "北站",
+      "scheduled": 15,
+      "actual": 27,
+      "traffic": 6,
+      "reports": 8,
+      "days": 2
+    },
+    {
+      "id": "R6",
+      "area": "西园",
+      "scheduled": 8,
+      "actual": 8,
+      "traffic": 1,
+      "reports": 1,
+      "days": 7
+    }
+  ]
+}
